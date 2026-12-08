@@ -21,10 +21,12 @@
   "status.screen_max": " (screen max)",
   "notice.vrr_active": "Variable refresh is on, so generated frames can't show. Turn it off in Performance.",
   "notice.fix.game_settings": "Lower the game's graphics settings to leave room.",
+  "notice.fix.lower_refresh": "Lower the refresh rate in Performance, or the game's graphics settings.",
   "notice.fix.smaller_size": "A smaller frame size would fit.",
   "notice.fix.mobile": "Mobile would fit.",
   "notice.fix.mobile_or_smaller": "Mobile or a smaller frame size would fit.",
   "notice.gpu_busy": "GPU busy — showing {fps} fps. {fix}",
+  "notice.late_frames": "Frames reach the screen late — showing {fps} fps. {fix}",
   "notice.no_room": "Steam's {fps} fps limit runs the screen at {hz} Hz — no room in between. A {fps2} fps limit leaves room for ×{m}.",
   "notice.limit_hint": "Smoothest: set Steam's frame limit to {fps} ({hz} Hz).",
   "notice.performance_overlay_hidden": "Steam's performance overlay is hidden while DraFG shows (they share one overlay slot).",
@@ -69,5 +71,7 @@
   "panel.capture_memory_note": "Fast keeps frames on the GPU. Try Compatible if the picture is black or capture fails.",
   "capture.fast": "Fast",
   "capture.compatible": "Compatible",
-  "panel.ms_per_frame": " · {ms} ms per generated frame"
+  "panel.ms_per_frame": " · {ms} ms per generated frame",
+  "demo.expired": "Demo time used. Restart DraFG for another 20 minutes of frame generation.",
+  "demo.restart": "Restart DraFG"
 }

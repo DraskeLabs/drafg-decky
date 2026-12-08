@@ -21,10 +21,12 @@
   "status.screen_max": " (화면 최대)",
   "notice.vrr_active": "가변 주사율(VRR)이 켜져 있어 생성된 프레임을 표시할 수 없습니다. '성능'에서 끄세요.",
   "notice.fix.game_settings": "게임의 그래픽 설정을 낮춰 여유를 확보하세요.",
+  "notice.fix.lower_refresh": "'성능'에서 주사율을 낮추거나 게임의 그래픽 설정을 낮추세요.",
   "notice.fix.smaller_size": "프레임 크기를 줄이면 여유가 생깁니다.",
   "notice.fix.mobile": "Mobile로 바꾸면 여유가 생깁니다.",
   "notice.fix.mobile_or_smaller": "Mobile로 바꾸거나 프레임 크기를 줄이면 여유가 생깁니다.",
   "notice.gpu_busy": "GPU 부하 과다 — {fps} fps로 표시 중. {fix}",
+  "notice.late_frames": "프레임이 화면에 늦게 도착함 — {fps} fps로 표시 중. {fix}",
   "notice.no_room": "Steam의 {fps} fps 제한으로 화면이 {hz} Hz로 동작해 중간 프레임을 넣을 여유가 없습니다. {fps2} fps로 제한하면 ×{m}의 여유가 생깁니다.",
   "notice.limit_hint": "가장 부드럽게 하려면 Steam의 프레임 속도 제한을 {fps}({hz} Hz)로 설정하세요.",
   "notice.performance_overlay_hidden": "DraFG가 표시되는 동안에는 Steam 성능 오버레이가 숨겨집니다(둘이 오버레이 자리 하나를 함께 씁니다).",
@@ -69,5 +71,7 @@
   "panel.capture_memory_note": "'고속'은 프레임을 GPU에 유지합니다. 화면이 검게 나오거나 캡처가 실패하면 '호환'을 사용해 보세요.",
   "capture.fast": "고속",
   "capture.compatible": "호환",
-  "panel.ms_per_frame": " · 생성 프레임당 {ms} ms"
+  "panel.ms_per_frame": " · 생성 프레임당 {ms} ms",
+  "demo.expired": "데모 시간이 끝났습니다. DraFG를 다시 시작하면 프레임 생성을 20분 더 사용할 수 있습니다.",
+  "demo.restart": "DraFG 다시 시작"
 }

@@ -21,10 +21,12 @@
   "status.screen_max": " （画面の上限）",
   "notice.vrr_active": "可変リフレッシュレートがオンのため、生成フレームを表示できません。「パフォーマンス」でオフにしてください。",
   "notice.fix.game_settings": "ゲームのグラフィック設定を下げて余裕を作ってください。",
+  "notice.fix.lower_refresh": "「パフォーマンス」でリフレッシュレートを下げるか、ゲームのグラフィック設定を下げてください。",
   "notice.fix.smaller_size": "小さいフレームサイズなら収まります。",
   "notice.fix.mobile": "Mobileなら収まります。",
   "notice.fix.mobile_or_smaller": "Mobileか小さいフレームサイズなら収まります。",
   "notice.gpu_busy": "GPU高負荷 — {fps} fpsで表示中。{fix}",
+  "notice.late_frames": "フレームが画面に遅れて届いています — {fps} fpsで表示中。{fix}",
   "notice.no_room": "Steamの{fps} fps制限では画面が{hz} Hzで動作するため、間にフレームを入れる余地がありません。{fps2} fpsに制限すると×{m}の余地ができます。",
   "notice.limit_hint": "最も滑らかにするには、Steamのフレームレート制限を{fps}（{hz} Hz）に設定してください。",
   "notice.performance_overlay_hidden": "DraFGの表示中は、Steamのパフォーマンスオーバーレイが非表示になります（同じオーバーレイ枠を共有しているため）。",
@@ -69,5 +71,7 @@
   "panel.capture_memory_note": "「高速」はフレームをGPU上に保持します。映像が真っ黒になる場合やキャプチャに失敗する場合は「互換」を試してください。",
   "capture.fast": "高速",
   "capture.compatible": "互換",
-  "panel.ms_per_frame": " · 生成フレームあたり {ms} ms"
+  "panel.ms_per_frame": " · 生成フレームあたり {ms} ms",
+  "demo.expired": "デモの利用時間が終了しました。DraFG を再起動すると、フレーム生成をさらに20分間利用できます。",
+  "demo.restart": "DraFG を再起動"
 }

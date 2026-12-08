@@ -58,6 +58,7 @@ replies are single lines of JSON. Every request carries `"v": 2` and a
 | `{"v":2,"cmd":"pause"}` | hide DraFG and stop generating, keep it running |
 | `{"v":2,"cmd":"resume"}` | undo `pause` |
 | `{"v":2,"cmd":"quit"}` | exit |
+| `{"v":2,"cmd":"restart_demo"}` | exit cleanly so the supervising plugin can relaunch an expired demo beside the current game. Other sessions refuse the request. |
 
 Replies: `{"v":2,"ok":true, …}` or `{"v":2,"ok":false,"error":"…"}`. A
 request in any other version is refused, and the reply's `v` is the version
@@ -89,7 +90,7 @@ refused too: Surge Mobile could not extrapolate until Surge 2.0.
 {
   "v": 2, "ok": true,
   "state": "running",
-  "app_version": "1.0.0",
+  "app_version": "1.3.0",
   "edition": "full",
   "settings": {"multiplier": 2, "resolution": "native", "stats": false,
                "model": "max", "mode": "interpolate", "upscaler": "bilinear_sharpen",
@@ -144,6 +145,13 @@ says 16): a `set` above it, or `--multiplier` above it, runs at it, and
 in a corner; the plugin draws nothing for that. Both fields are new in 1.0
 and absent before: treat a missing `max_multiplier` as 16.
 
+Timed demo builds report `demo_remaining_seconds` in `status`, initially
+1200. At zero generation stays off until DraFG restarts. On these builds
+`set` accepts a boolean `generation_enabled`. The plugin can turn generation
+off and back on in the same process, preserving the remaining time. Read
+`settings.generation_enabled` for the switch state. Older clients omit the
+timer field and keep their original launch and quit behavior.
+
 `backend` is the backend running (what `"auto"` chose). `options` says what
 this device offers: `backends` lists each backend this build has, with
 whether this device can run it; `resolutions` are the sizes smaller than the
@@ -154,8 +162,8 @@ hardware.
 
 `notice` is `{"code": …, "params": {…}}` or `null`. DraFG picks at most one:
 the first of these codes, in this order, that applies. `params` holds whole
-numbers, and is `{}` for the codes that have none. `gpu_busy`, `no_room`
-and `limit_hint` describe the running game and are only sent while `state`
+numbers, and is `{}` for the codes that have none. `gpu_busy`,
+`late_frames`, `no_room` and `limit_hint` describe the running game and are only sent while `state`
 is `running` or `starting`; the other codes are sent whenever their warning
 below holds.
 
@@ -163,6 +171,7 @@ below holds.
 |---|---|---|
 | `vrr_active` | — | variable refresh rate is on; generated frames cannot reach the screen while it is, so DraFG steps aside |
 | `gpu_busy` | `output` | the GPU cannot generate frames as fast as needed; `output` fps show (the game's own rate when DraFG has stepped aside) |
+| `late_frames` | `output`, `lower_refresh` | frames are generated in time and reach the screen late, so a lighter model or a smaller frame size would not help; `output` fps show, as for `gpu_busy`; `lower_refresh` is 1 when the display offers a lower refresh rate (which would leave them more time), else 0 |
 | `no_room` | `fps`, `hz`, `fps2`, `m` | Steam's `fps` limit runs the screen at `hz` Hz, so no frame fits in between; a `fps2` limit would leave room for ×`m` |
 | `limit_hint` | `fps`, `hz` | a Steam frame limit of `fps` (the screen then at `hz` Hz) would be smoothest |
 | `performance_overlay_hidden` | — | as the warning below |
@@ -177,6 +186,7 @@ below holds.
 | `performance_overlay_hidden` | Steam's performance overlay shares the one overlay slot and is hidden while DraFG shows |
 | `pipeline_error` | a setting change failed; the previous settings still run |
 | `gpu_busy` | the GPU cannot keep up (as the notice; its numbers are only in `notice`) |
+| `late_frames` | frames reach the screen late (as the notice; its numbers are only in `notice`) |
 | `no_supported_size` | the frame size is native, no offered size has the game's shape, and DraFG runs at `resolution.generation`, stretched to fit |
 
 A panel that shows one line shows `notice`. Taking the first code of the

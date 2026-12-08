@@ -18,8 +18,8 @@ from typing import Iterator
 DEMO_APP_ID: int | None = 5557000
 
 # DraFG's public Steam app ids, in the order the plugin prefers them: the
-# store release, the Playtest, then the demo.
-APP_IDS = (4934180, 5085100) + ((DEMO_APP_ID,) if DEMO_APP_ID else ())
+# store release, then the demo.
+APP_IDS = (4934180,) + ((DEMO_APP_ID,) if DEMO_APP_ID else ())
 
 # The executable inside the install directory.
 EXECUTABLE = "drafg"

@@ -21,10 +21,12 @@
   "status.screen_max": " (máx. de la pantalla)",
   "notice.vrr_active": "La frecuencia variable está activada, así que los fotogramas generados no se pueden mostrar. Desactívala en Rendimiento.",
   "notice.fix.game_settings": "Baja la configuración gráfica del juego para dejar margen.",
+  "notice.fix.lower_refresh": "Baja la frecuencia de actualización en Rendimiento o la configuración gráfica del juego.",
   "notice.fix.smaller_size": "Con un tamaño de fotograma menor, cabría.",
   "notice.fix.mobile": "Con Mobile, cabría.",
   "notice.fix.mobile_or_smaller": "Con Mobile o un tamaño de fotograma menor, cabría.",
   "notice.gpu_busy": "GPU ocupada — mostrando {fps} fps. {fix}",
+  "notice.late_frames": "Los fotogramas llegan tarde a la pantalla — mostrando {fps} fps. {fix}",
   "notice.no_room": "Con el límite de {fps} fps de Steam, la pantalla va a {hz} Hz — no queda margen para fotogramas intermedios. Un límite de {fps2} fps deja margen para ×{m}.",
   "notice.limit_hint": "Para máxima fluidez: ajusta el límite de fotogramas de Steam a {fps} ({hz} Hz).",
   "notice.performance_overlay_hidden": "La interfaz de rendimiento de Steam se oculta mientras DraFG se muestra (comparten el mismo espacio de superposición).",
@@ -69,5 +71,7 @@
   "panel.capture_memory_note": "Rápida mantiene los fotogramas en la GPU. Prueba Compatible si la imagen sale negra o la captura falla.",
   "capture.fast": "Rápida",
   "capture.compatible": "Compatible",
-  "panel.ms_per_frame": " · {ms} ms por fotograma generado"
+  "panel.ms_per_frame": " · {ms} ms por fotograma generado",
+  "demo.expired": "Se ha agotado el tiempo de la demo. Reinicia DraFG para disfrutar de otros 20 minutos de generación de fotogramas.",
+  "demo.restart": "Reiniciar DraFG"
 }

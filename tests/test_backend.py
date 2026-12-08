@@ -75,22 +75,23 @@ class SteamLibraryTest(unittest.TestCase):
         self.assertEqual(data["libraryfolders"]["0"]["apps"]["228980"], "123")
 
     def test_finds_drafg_on_a_second_library(self):
-        make_library(self.card, 5085100, "DraFG Playtest", os.path.join(HERE, "fake_drafg.py"))
+        make_library(self.card, 4934180, "DraFG", os.path.join(HERE, "fake_drafg.py"))
         found = steam.find_drafg(self.home)
         self.assertIsNotNone(found)
-        self.assertEqual(found.app_id, 5085100)
-        self.assertTrue(found.executable.endswith("DraFG Playtest/drafg"))
+        self.assertEqual(found.app_id, 4934180)
+        self.assertTrue(found.executable.endswith("DraFG/drafg"))
 
-    def test_prefers_the_store_release(self):
+    def test_does_not_start_the_ended_playtest(self):
         make_library(self.card, 5085100, "DraFG Playtest", os.path.join(HERE, "fake_drafg.py"))
+        self.assertIsNone(steam.find_drafg(self.home))
         make_library(self.main, 4934180, "DraFG", os.path.join(HERE, "fake_drafg.py"))
         self.assertEqual(steam.find_drafg(self.home).app_id, 4934180)
 
     def test_finds_the_demo_last(self):
-        # DraFG Demo's own app id (a stand-in until Steamworks assigns it).
+        # A stand-in for DraFG Demo's own app id.
         demo = 7777770
         saved = (steam.DEMO_APP_ID, steam.APP_IDS)
-        steam.DEMO_APP_ID, steam.APP_IDS = demo, (4934180, 5085100, demo)
+        steam.DEMO_APP_ID, steam.APP_IDS = demo, (4934180, demo)
         try:
             make_library(self.card, demo, "DraFG Demo", os.path.join(HERE, "fake_drafg.py"))
             found = steam.find_drafg(self.home)
@@ -104,7 +105,7 @@ class SteamLibraryTest(unittest.TestCase):
 
     def test_no_demo_id_means_no_demo_search(self):
         if steam.DEMO_APP_ID is None:
-            self.assertEqual(steam.APP_IDS, (4934180, 5085100))
+            self.assertEqual(steam.APP_IDS, (4934180,))
         else:
             self.assertEqual(steam.APP_IDS[-1], steam.DEMO_APP_ID)
 
@@ -306,6 +307,20 @@ class SupervisorTest(unittest.TestCase):
         self.assertFalse(sup.running())
         self.assertFalse(sup.client().available())
         self.assertEqual(self.cleanups(), 1)  # after every exit; a no-op when nothing changed
+
+    def test_demo_toggle_keeps_the_session_and_only_restarts_an_enabled_session(self):
+        sup = self.make()
+        sup.start()
+        self.wait_for_socket(sup)
+        process = sup.process
+        for enabled in (False, True, False):
+            sup.set_demo_generation(enabled)
+            self.assertIs(sup.process, process)
+            self.assertEqual(sup.status()["settings"]["generation_enabled"], enabled)
+            self.assertEqual(sup.wanted, enabled)
+        sup.client().quit()
+        self.exit_and_poll(sup, time.monotonic())
+        self.assertIsNone(sup.retry_at)
 
     # --- Steam not ready yet (exit 3) ------------------------------------
 

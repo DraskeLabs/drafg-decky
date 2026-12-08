@@ -21,10 +21,12 @@
   "status.screen_max": " (máx. da tela)",
   "notice.vrr_active": "A taxa de atualização variável está ativada, então os quadros gerados não aparecem. Desative-a em Desempenho.",
   "notice.fix.game_settings": "Reduza as configurações gráficas do jogo para liberar espaço.",
+  "notice.fix.lower_refresh": "Reduza a taxa de atualização em Desempenho ou as configurações gráficas do jogo.",
   "notice.fix.smaller_size": "Com um tamanho de quadro menor, caberia.",
   "notice.fix.mobile": "Com Mobile, caberia.",
   "notice.fix.mobile_or_smaller": "Com Mobile ou um tamanho de quadro menor, caberia.",
   "notice.gpu_busy": "GPU ocupada — exibindo {fps} fps. {fix}",
+  "notice.late_frames": "Os quadros chegam atrasados à tela — exibindo {fps} fps. {fix}",
   "notice.no_room": "O limite de {fps} fps do Steam deixa a tela em {hz} Hz — sem espaço para quadros intermediários. Um limite de {fps2} fps deixa espaço para ×{m}.",
   "notice.limit_hint": "Para mais fluidez: defina o limite de quadros do Steam como {fps} ({hz} Hz).",
   "notice.performance_overlay_hidden": "As informações de desempenho do Steam ficam ocultas enquanto o DraFG aparece (os dois usam a mesma camada de sobreposição).",
@@ -69,5 +71,7 @@
   "panel.capture_memory_note": "Rápida mantém os quadros na GPU. Tente Compatível se a imagem ficar preta ou a captura falhar.",
   "capture.fast": "Rápida",
   "capture.compatible": "Compatível",
-  "panel.ms_per_frame": " · {ms} ms por quadro gerado"
+  "panel.ms_per_frame": " · {ms} ms por quadro gerado",
+  "demo.expired": "O tempo da demo acabou. Reinicie o DraFG para ter mais 20 minutos de geração de quadros.",
+  "demo.restart": "Reiniciar o DraFG"
 }

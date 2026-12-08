@@ -21,10 +21,12 @@
   "status.screen_max": " (Bildschirmmaximum)",
   "notice.vrr_active": "Variable Bildwiederholfrequenz (VRR) ist aktiv, daher können generierte Frames nicht erscheinen. Schalten Sie sie unter „Leistung“ aus.",
   "notice.fix.game_settings": "Senken Sie die Grafikeinstellungen des Spiels, um Luft zu schaffen.",
+  "notice.fix.lower_refresh": "Senken Sie die Bildwiederholfrequenz unter „Leistung“ oder die Grafikeinstellungen des Spiels.",
   "notice.fix.smaller_size": "Eine kleinere Bildgröße würde passen.",
   "notice.fix.mobile": "Mobile würde passen.",
   "notice.fix.mobile_or_smaller": "Mobile oder eine kleinere Bildgröße würde passen.",
   "notice.gpu_busy": "GPU ausgelastet — Anzeige mit {fps} fps. {fix}",
+  "notice.late_frames": "Frames erreichen den Bildschirm zu spät — Anzeige mit {fps} fps. {fix}",
   "notice.no_room": "Die Bildrateneinschränkung von Steam auf {fps} fps lässt den Bildschirm mit {hz} Hz laufen — kein Platz dazwischen. Mit {fps2} fps bleibt Platz für ×{m}.",
   "notice.limit_hint": "Am flüssigsten: Bildrateneinschränkung von Steam auf {fps} ({hz} Hz) setzen.",
   "notice.performance_overlay_hidden": "Das Leistungs-Overlay von Steam ist ausgeblendet, solange DraFG angezeigt wird (beide teilen sich einen Overlay-Platz).",
@@ -69,5 +71,7 @@
   "panel.capture_memory_note": "„Schnell“ hält Frames auf der GPU. Versuchen Sie „Kompatibel“, wenn das Bild schwarz bleibt oder die Erfassung fehlschlägt.",
   "capture.fast": "Schnell",
   "capture.compatible": "Kompatibel",
-  "panel.ms_per_frame": " · {ms} ms pro generiertem Frame"
+  "panel.ms_per_frame": " · {ms} ms pro generiertem Frame",
+  "demo.expired": "Die Demozeit ist abgelaufen. Starte DraFG neu, um die Framegenerierung weitere 20 Minuten zu nutzen.",
+  "demo.restart": "DraFG neu starten"
 }

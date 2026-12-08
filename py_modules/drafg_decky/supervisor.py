@@ -183,6 +183,18 @@ class Supervisor:
         process = self.process
         return process is not None and process.poll() is None
 
+    def set_demo_generation(self, enabled: bool) -> None:
+        """Keep the live process and its time allowance when the player pauses."""
+        with self.lock:
+            process = self.process
+        if process is None:
+            raise ControlError("the demo has stopped")
+        self.client().request("set", generation_enabled=enabled)
+        with self.lock:
+            # A paused session should stay off if its process later exits.
+            if self.process is process:
+                self.wanted = enabled
+
     def start(self, boot: bool = False) -> None:
         """Ask for DraFG to run; starts it now if it is not running.
 

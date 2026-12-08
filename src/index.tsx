@@ -56,6 +56,8 @@ type Status = {
     max_multiplier?: number;
   } | null;
   edition?: "full" | "demo";
+  demo_remaining_seconds?: number;
+  settings?: { generation_enabled?: boolean };
   warnings: string[];
 };
 
@@ -73,6 +75,8 @@ type State = {
 
 const getState = callable<[], State>("get_state");
 const setEnabled = callable<[enabled: boolean], State>("set_enabled");
+const setDemoGeneration = callable<[enabled: boolean], State>("set_demo_generation");
+const restartDemo = callable<[], State>("restart_demo");
 const setSettings = callable<[settings: Partial<Settings>, rememberForGame: boolean], State>(
   "set_settings",
 );
@@ -99,6 +103,7 @@ const DEMO_MAX_MULTIPLIER = 4;
 const NOTICE_ORDER = [
   "vrr_active",
   "gpu_busy",
+  "late_frames",
   "no_room",
   "limit_hint",
   "performance_overlay_hidden",
@@ -188,6 +193,12 @@ function noticeText(notice: Notice, settings: Settings, status: Status | null): 
             : t("notice.fix.mobile_or_smaller");
       return t("notice.gpu_busy", { fps: p("output"), fix });
     }
+    case "late_frames":
+      // DraFG's frames are made in time: nothing in this panel would help.
+      return t("notice.late_frames", {
+        fps: p("output"),
+        fix: notice.params?.lower_refresh ? t("notice.fix.lower_refresh") : t("notice.fix.game_settings"),
+      });
     case "no_room":
       return t("notice.no_room", { fps: p("fps"), hz: p("hz"), fps2: p("fps2"), m: p("m") });
     case "limit_hint":
@@ -252,7 +263,9 @@ function Content() {
   };
   const s = state.settings;
   const status = state.status;
-  const notice = pickNotice(status);
+  const timedDemo = status?.demo_remaining_seconds != null;
+  const expired = status?.demo_remaining_seconds === 0;
+  const notice = expired ? null : pickNotice(status);
   const mobile = s.model === "mobile";
   const chooseModel = (model: Model) => change({ model });
 
@@ -287,12 +300,19 @@ function Content() {
         <PanelSectionRow>
           <ToggleField
             label={t("panel.frame_generation")}
-            description={describe(state)}
-            checked={state.enabled}
-            disabled={!state.installed}
-            onChange={async (on) => setState(await setEnabled(on))}
+            description={expired ? t("demo.expired") : describe(state)}
+            checked={!expired && (timedDemo ? (status?.settings?.generation_enabled ?? state.enabled) : state.enabled)}
+            disabled={!state.installed || expired}
+            onChange={async (on) => setState(await (timedDemo ? setDemoGeneration(on) : setEnabled(on)))}
           />
         </PanelSectionRow>
+        {expired && (
+          <PanelSectionRow>
+            <ButtonItem layout="below" onClick={async () => setState(await restartDemo())}>
+              {t("demo.restart")}
+            </ButtonItem>
+          </PanelSectionRow>
+        )}
         {notice && (
           <PanelSectionRow>
             <div style={{ fontSize: "12px", color: "#ffc857" }}>{noticeText(notice, s, status)}</div>

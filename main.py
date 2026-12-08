@@ -222,6 +222,23 @@ class Plugin:
                 await blocking(self.supervisor.stop)
         return await self.get_state()
 
+    async def set_demo_generation(self, enabled: bool) -> dict:
+        if self.supervisor and self.install.app_id == steam.DEMO_APP_ID:
+            await blocking(self.supervisor.set_demo_generation, enabled)
+            self.state["enabled"] = enabled
+            self._save()
+        return await self.get_state()
+
+    async def restart_demo(self) -> dict:
+        if self.supervisor and self.install.app_id == steam.DEMO_APP_ID:
+            # DraFG validates expiry and exits cleanly. The supervisor owns
+            # the relaunch beside the game with the existing settings.
+            await blocking(self.supervisor.client().request, "restart_demo")
+            self.supervisor.start()
+            self.state["enabled"] = True
+            self._save()
+        return await self.get_state()
+
     async def set_settings(self, settings: dict, remember_for_game: bool) -> dict:
         clean = validate_settings(settings)
         game = self.last_game

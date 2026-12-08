@@ -21,10 +21,12 @@
   "status.screen_max": " （屏幕上限）",
   "notice.vrr_active": "可变刷新率已开启，生成的帧无法显示。请在“性能”中将其关闭。",
   "notice.fix.game_settings": "降低游戏的画质设置以留出余量。",
+  "notice.fix.lower_refresh": "请在“性能”中降低刷新率，或降低游戏的画质设置。",
   "notice.fix.smaller_size": "改用更小的帧尺寸即可。",
   "notice.fix.mobile": "改用 Mobile 即可。",
   "notice.fix.mobile_or_smaller": "改用 Mobile 或更小的帧尺寸即可。",
   "notice.gpu_busy": "GPU 繁忙 — 当前显示 {fps} fps。{fix}",
+  "notice.late_frames": "帧到达屏幕过晚 — 当前显示 {fps} fps。{fix}",
   "notice.no_room": "Steam 的 {fps} fps 帧率限制会让屏幕以 {hz} Hz 运行 — 中间没有插帧的空间。改为 {fps2} fps 的限制可为 ×{m} 留出空间。",
   "notice.limit_hint": "最流畅：将 Steam 的帧率限制设为 {fps}（{hz} Hz）。",
   "notice.performance_overlay_hidden": "DraFG 显示时，Steam 的性能叠加层会被隐藏（两者共用一个叠加层位置）。",
@@ -69,5 +71,7 @@
   "panel.capture_memory_note": "“快速”将帧保留在 GPU 上。如果画面黑屏或捕获失败，请尝试“兼容”。",
   "capture.fast": "快速",
   "capture.compatible": "兼容",
-  "panel.ms_per_frame": " · 每生成帧 {ms} ms"
+  "panel.ms_per_frame": " · 每生成帧 {ms} ms",
+  "demo.expired": "演示版时间已用完。重启 DraFG 即可再使用 20 分钟的帧生成。",
+  "demo.restart": "重启 DraFG"
 }
